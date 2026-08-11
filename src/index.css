@@ -4,16 +4,16 @@
 
 @layer base {
   :root {
-    --bg: #F6F4EE;
-    --bg-elevated: #FCFBF8;
-    --bg-subtle: #EFECE2;
-    --border: #DDD8CB;
-    --text: #0F172A;
-    --text-secondary: #334155;
-    --text-muted: #5F6B7C;
-    --accent: #2563EB;
-    --accent-soft: rgba(37, 99, 235, 0.08);
-    --bg-gradient: radial-gradient(980px circle at 8% -10%, rgba(37, 99, 235, 0.08), transparent 62%);
+    --bg: #18181B;
+    --bg-elevated: #232328;
+    --bg-subtle: #1E1E22;
+    --border: #2E2E35;
+    --text: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --accent: #3B82F6;
+    --accent-soft: rgba(59, 130, 246, 0.12);
+    --bg-gradient: radial-gradient(1000px circle at 8% -10%, rgba(59, 130, 246, 0.18), transparent 55%);
     --success: #10B981;
   }
 

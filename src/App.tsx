@@ -1,6 +1,5 @@
 import { ThemeProvider } from '@/theme';
 import MouseSpotlight from '@/components/MouseSpotlight';
-import ThemeToggle from '@/components/ThemeToggle';
 import MobileNav from '@/components/MobileNav';
 import Sidebar from '@/components/Sidebar';
 import About from '@/components/sections/About';
@@ -14,7 +13,6 @@ function App() {
     <ThemeProvider>
       <div className="relative min-h-screen bg-base">
         <MouseSpotlight />
-        <ThemeToggle />
         <MobileNav />
 
         <div className="mx-auto max-w-[1220px] px-6 sm:px-8 lg:px-12 xl:px-16">

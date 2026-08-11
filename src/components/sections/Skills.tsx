@@ -42,6 +42,25 @@ export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
   const pointsRef = useRef<Point3D[]>(distributeSkills(orbSkills.length));
+  const [scaleMultiplier, setScaleMultiplier] = useState(1);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (typeof window !== 'undefined') {
+        const width = window.innerWidth;
+        if (width < 400) {
+          setScaleMultiplier(0.6);
+        } else if (width < 500) {
+          setScaleMultiplier(0.75);
+        } else {
+          setScaleMultiplier(1);
+        }
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Animation loop
   useEffect(() => {
@@ -89,6 +108,24 @@ export default function Skills() {
 
   const handleMouseUp = useCallback(() => {
     draggingRef.current = false;
+  }, []);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    draggingRef.current = true;
+    const touch = e.touches[0];
+    lastMouseRef.current = { x: touch.clientX, y: touch.clientY };
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!draggingRef.current) return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - lastMouseRef.current.x;
+    const dy = touch.clientY - lastMouseRef.current.y;
+    rotationRef.current.y -= dx * 0.008;
+    rotationRef.current.x -= dy * 0.008;
+    velocityRef.current.x = -dy * 0.0008;
+    velocityRef.current.y = -dx * 0.0008;
+    lastMouseRef.current = { x: touch.clientX, y: touch.clientY };
   }, []);
 
   const project = useCallback((p: Point3D) => {
@@ -146,8 +183,15 @@ export default function Skills() {
               onMouseMove={handleMouseMove}
               onMouseUp={handleMouseUp}
               onMouseLeave={handleMouseUp}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleMouseUp}
               className="relative flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
-              style={{ width: 460, height: 460, maxWidth: '100%' }}
+              style={{ 
+                width: 460 * scaleMultiplier, 
+                height: 460 * scaleMultiplier, 
+                maxWidth: '100%' 
+              }}
             >
               {orbSkills.map((skill, i) => {
                 const p = project(pointsRef.current[i]);
@@ -159,7 +203,7 @@ export default function Skills() {
                     key={skill}
                     className="absolute font-mono whitespace-nowrap"
                     style={{
-                      transform: `translate(${p.x}px, ${p.y}px) scale(${scale})`,
+                      transform: `translate(${p.x * scaleMultiplier}px, ${p.y * scaleMultiplier}px) scale(${scale * scaleMultiplier})`,
                       opacity,
                       fontSize: `${fontSize}px`,
                       color: scale > 0.7 ? 'var(--accent)' : 'var(--text-secondary)',

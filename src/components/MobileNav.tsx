@@ -44,7 +44,7 @@ export default function MobileNav() {
   };
 
   return (
-    <div className="lg:hidden fixed top-5 right-16 z-50">
+    <div className="lg:hidden fixed top-5 right-5 z-50">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
