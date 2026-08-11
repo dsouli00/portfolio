@@ -15,6 +15,27 @@ function ProjectDemoMedia({
 }) {
   const [hasError, setHasError] = useState(false);
 
+  const isGoogleDrive = mediaPath.includes('drive.google.com');
+  if (isGoogleDrive) {
+    let fileId = '';
+    if (mediaPath.includes('/file/d/')) {
+      fileId = mediaPath.split('/file/d/')[1].split('/')[0];
+    } else if (mediaPath.includes('id=')) {
+      fileId = mediaPath.split('id=')[1].split('&')[0];
+    }
+    const embedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+    return (
+      <div className="relative w-full aspect-video max-w-2xl overflow-hidden rounded-xl border border-base bg-subtle">
+        <iframe
+          src={embedUrl}
+          className="h-full w-full border-0"
+          allow="autoplay"
+          title={mediaLabel}
+        />
+      </div>
+    );
+  }
+
   if (mediaType === 'video-vertical') {
     return (
       <div className="flex justify-center">
