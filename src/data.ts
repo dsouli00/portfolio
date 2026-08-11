@@ -79,7 +79,7 @@ export const projects: Project[] = [
     flow: ['Raspberry Pi', 'FastAPI + YOLOv10', 'Flutter App'],
     mediaType: 'video-horizontal',
     mediaLabel: 'Driveway demo preview',
-    mediaPath: 'https://docs.google.com/uc?export=download&id=1kp2pGSblMzvy4xC7jvnLzvWNFLdticlq',
+    mediaPath: 'https://drive.google.com/uc?export=view&id=1kp2pGSblMzvy4xC7jvnLzvWNFLdticlq',
   },
   {
     id: 'valence',
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     flow: [],
     mediaType: 'video-horizontal',
     mediaLabel: 'Valence AI demo preview',
-    mediaPath: 'https://docs.google.com/uc?export=download&id=1nSWt4oP4HBlCe5VNSG5vXbUvg8ou4D2s',
+    mediaPath: 'https://drive.google.com/uc?export=view&id=1nSWt4oP4HBlCe5VNSG5vXbUvg8ou4D2s',
   },
 ];
 
